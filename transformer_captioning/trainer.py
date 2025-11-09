@@ -24,6 +24,14 @@ class Trainer(object):
         #TODO - Compute cross entropy loss between predictions and labels. 
         #Make sure to compute this loss only for indices where label is not the null token.
         #The loss should be averaged over batch and sequence dimensions. 
+        N, S, V = predictions.shape
+        assert N, S == labels.shape
+
+        # print("[INFO] pred shape is {}, labels shape is {}".format(predictions.shape, labels.shape))
+        predictions = predictions.reshape(N*S, V)
+        labels = labels.reshape(N*S,)
+        loss = torch.nn.functional.cross_entropy(predictions,labels,ignore_index=0, reduction='mean')
+
         return loss
     
     def val(self):
